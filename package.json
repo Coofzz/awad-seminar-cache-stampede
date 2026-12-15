@@ -1,0 +1,12 @@
+{
+  "name": "awad-seminar-cache-stampede",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CSC13114 seminar: does in-process single-flight coalescing keep database load flat when a hot cache key expires?",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "measure": "node scripts/measure.js",
+    "once": "node src/run-once.js"
+  }
+}
