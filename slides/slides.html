@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cache stampede: single-flight</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+:root { --ink:#191919; --ink2:#5a5a5a; --line:#dcdcdc; --base:#257de0; --sf:#f47230; --bg:#ffffff; --soft:#f4f6f8; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:"DejaVu Sans", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+section { width:13.333in; height:7.5in; padding:0.6in 0.75in 0.5in; page-break-after:always; position:relative; overflow:hidden; }
+section:last-child { page-break-after:auto; }
+h1 { font-size:38pt; margin:0 0 0.25in; line-height:1.15; }
+h2 { font-size:28pt; margin:0 0 0.3in; }
+p, li { font-size:19pt; line-height:1.45; }
+li { margin-bottom:0.1in; }
+.muted { color:var(--ink2); }
+.foot { position:absolute; bottom:0.28in; left:0.75in; right:0.75in; font-size:11pt; color:var(--ink2); display:flex; justify-content:space-between; }
+.q { font-size:24pt; line-height:1.4; border-left:8px solid var(--sf); padding:0.15in 0.3in; background:var(--soft); }
+.cols { display:flex; gap:0.4in; }
+.cols > div { flex:1; }
+pre { font-family:"DejaVu Sans Mono", monospace; font-size:13.5pt; line-height:1.35; background:var(--soft); padding:0.18in 0.22in; border-radius:6px; margin:0; white-space:pre; }
+.tag { font-size:14pt; font-weight:bold; letter-spacing:0.05em; margin-bottom:0.08in; }
+.tag.base { color:var(--base); } .tag.sf { color:#c4520f; }
+table { border-collapse:collapse; font-size:17pt; width:100%; }
+td, th { border-bottom:1px solid var(--line); padding:0.08in 0.12in; text-align:left; }
+th { color:var(--ink2); font-weight:normal; }
+.hero { display:flex; gap:0.5in; margin-top:0.2in; }
+.hero > div { flex:1; background:var(--soft); border-radius:10px; padding:0.3in 0.35in; }
+.hero .label { font-size:16pt; color:var(--ink2); }
+.hero .big { font-size:46pt; font-weight:bold; margin:0.08in 0; }
+.hero .range { font-size:15pt; color:var(--ink2); }
+.arrow { color:var(--ink2); font-weight:normal; }
+img.chart { width:100%; max-height:5.1in; object-fit:contain; }
+.small { font-size:15pt; }
+</style></head><body>
+
+<section>
+  <p class="muted" style="font-size:16pt">CSC13114 Seminar · CQ2023/3 · topic C5 · Multi-layer caching and cache stampede</p>
+  <h1 style="margin-top:0.6in">Cache stampede:<br>does single-flight keep database load flat?</h1>
+  <p class="muted" style="margin-top:0.5in">23120017 Trần Thanh An · 23120096 Nguyễn Viết Toàn · 23120154 Nguyễn Thanh Phong</p>
+  <p class="muted small">github.com/Coofzz/awad-seminar-cache-stampede</p>
+</section>
+
+<section>
+  <h2>The question</h2>
+  <p class="q">When a hot cache key expires while <b>200 requests</b> arrive at once, how many
+  <b>database queries per expiry</b> does in-process <b>single-flight</b> save compared with plain
+  <b>cache-aside</b>, and how does it change <b>p95 request latency (ms)</b>?</p>
+  <ul style="margin-top:0.35in">
+    <li><b>Change:</b> single-flight coalescing · <b>Baseline:</b> plain cache-aside</li>
+    <li><b>Metrics:</b> database queries per expiry (count) · p95 latency (ms)</li>
+  </ul>
+  <div class="foot"><span>Speaker 1</span><span>2 / 12</span></div>
+</section>
+
+<section>
+  <h2>What a stampede is</h2>
+  <ul>
+    <li>A popular key sits in the cache. Its TTL runs out.</li>
+    <li>200 requests arrive in the same instant. <b>All 200 miss.</b></li>
+    <li>With cache-aside, <b>each one queries the database</b> for the same value.</li>
+    <li>The database has a pool of <b>10 connections</b>: the 200 queries wait in line.</li>
+  </ul>
+  <p class="muted" style="margin-top:0.3in">Single-flight: the first miss queries the database; the other misses wait for that one
+  query and share its result. Name and semantics from Go's <code>golang.org/x/sync/singleflight</code>.</p>
+  <div class="foot"><span>Speaker 1</span><span>3 / 12</span></div>
+</section>
+
+<section>
+  <h2>Baseline and change: one difference</h2>
+  <div class="cols">
+    <div><div class="tag base">BASELINE · cacheAside</div>
+<pre>async get(key) {
+  const hit = cache.get(key);
+  if (hit !== undefined) return hit;
+
+  const value = await db.query(key);
+  cache.set(key, value, TTL_MS);
+  return value;
+}</pre></div>
+    <div><div class="tag sf">CHANGE · singleFlight</div>
+<pre>async get(key) {
+  const hit = cache.get(key);
+  if (hit !== undefined) return hit;
+  let p = inflight.get(key);
+  if (!p) {
+    p = db.query(key)
+      .then(v =&gt; { cache.set(key, v, TTL_MS); return v; })
+      .finally(() =&gt; inflight.delete(key));
+    inflight.set(key, p);
+  }
+  return p;
+}</pre></div>
+  </div>
+  <p class="small muted" style="margin-top:0.25in">Same cache, same database, same hit path. Only the in-flight map differs · <code>src/strategies.js</code></p>
+  <div class="foot"><span>Speaker 1</span><span>4 / 12</span></div>
+</section>
+
+<section>
+  <h2>Setup: what we held fixed</h2>
+  <table>
+    <tr><th>Load</th><td>200 requests for one key, all started in the same tick</td></tr>
+    <tr><th>Cache</th><td>the key is present but expired at the start</td></tr>
+    <tr><th>Database</th><td>simulated pool of 10 connections, 20 ms per query</td></tr>
+    <tr><th>Runtime</th><td>Node.js v22.23.5, no dependencies · Intel Xeon 2.30 GHz, 2 cores</td></tr>
+    <tr><th>Runs</th><td>7 per configuration, each a fresh Node.js process, interleaved</td></tr>
+    <tr><th>Reported</th><td>median of 7 runs, with min–max range</td></tr>
+  </table>
+  <div class="foot"><span>Speaker 2</span><span>5 / 12</span></div>
+</section>
+
+<section>
+  <h2>The measurement: one command</h2>
+<pre style="font-size:12pt">$ npm run measure
+round 1/7 done
+…
+round 7/7 done
+
+# Results 2026-12-15T09-30-31Z
+7 runs per configuration · Node v22.23.5 · Linux 6.18.44-fc-v1782 x64 ·
+  Intel(R) Xeon(R) Processor @ 2.30GHz, 2 cores
+Cells: median (min–max) over the runs.
+
+| Configuration     | DB queries | … | p95 ms                 | … | First request ms    | Failed requests |
+| main/baseline     | 200        | … | 386.82 (383.67–388.51) | … | 20.44 (20.05–21.12) | 0               |
+| main/singleflight | 1          | … | 20.79 (19.81–21.05)    | … | 20.92 (19.98–21.31) | 0               |
+…  (9 more configurations)
+raw output: results/2026-12-15T09-30-31Z/raw.jsonl</pre>
+  <p class="small muted" style="margin-top:0.25in">Excerpt of the real output (… = rows/columns cut; full table: <code>summary.md</code>). Every number on these slides is in <code>results/2026-12-15T09-30-31Z/</code> · re-run from a fresh clone: README.md</p>
+  <div class="foot"><span>Speaker 2</span><span>6 / 12</span></div>
+</section>
+
+<section>
+  <h2>Headline result (pool of 10, one instance)</h2>
+  <div class="hero">
+    <div><div class="label">Database queries per expiry</div>
+      <div class="big">200 <span class="arrow">→</span> 1</div>
+      <div class="range">the same in all 7 runs</div></div>
+    <div><div class="label">p95 request latency</div>
+      <div class="big">386.82 <span class="arrow">→</span> 20.79 ms</div>
+      <div class="range">ranges 383.67–388.51 ms and 19.81–21.05 ms</div></div>
+  </div>
+  <p style="margin-top:0.35in">Baseline: 200 queries queue behind 10 connections. Single-flight: one query, everyone waits only for it.</p>
+  <div class="foot"><span>Speaker 2</span><span>7 / 12</span></div>
+</section>
+
+<section>
+  <h2>The latency gain depends on the pool size</h2>
+  <img class="chart" src="chart-latency-by-pool.png" alt="p95 latency by pool size">
+  <div class="foot"><span>Speaker 2 · query savings stay 200 → 1 at every pool size</span><span>8 / 12</span></div>
+</section>
+
+<section>
+  <h2>Cost 1: one query per instance, not per cluster</h2>
+  <img class="chart" src="chart-instances.png" alt="queries per expiry by instances">
+  <div class="foot"><span>Speaker 3 · first request: 20.44 ms (baseline) vs 20.92 ms (single-flight), ranges overlap</span><span>9 / 12</span></div>
+</section>
+
+<section>
+  <h2>Cost 2: one failure reaches every waiter</h2>
+  <p>The first database query fails once (a transient error):</p>
+  <div class="hero">
+    <div><div class="label">Cache-aside: failed requests</div><div class="big">1</div><div class="range">of 200</div></div>
+    <div><div class="label">Single-flight: failed requests</div><div class="big">200</div><div class="range">of 200</div></div>
+  </div>
+  <p class="small muted" style="margin-top:0.3in">Waiters "receive the same results" as the original call, errors included (Go singleflight docs).</p>
+  <div class="foot"><span>Speaker 3</span><span>10 / 12</span></div>
+</section>
+
+<section>
+  <h2>Recommendation</h2>
+  <ul>
+    <li><b>Use it</b> in front of cache-aside for hot, expensive keys: a few lines, no infrastructure, a stampede becomes one query per instance.</li>
+    <li><b>Not alone</b> when many instances share a database that cannot take one query per instance at once: add a shared lock or early refresh.</li>
+    <li><b>Not as-is</b> when the backend fails transiently: do not share a rejected promise; retry the leader first.</li>
+    <li><b>Limits:</b> simulated database (fixed 20 ms, fixed pool), one key, one burst, one machine.</li>
+  </ul>
+  <div class="foot"><span>Speaker 3</span><span>11 / 12</span></div>
+</section>
+
+<section>
+  <h2>How we checked our own benchmark</h2>
+  <ul>
+    <li>Our first harness used a bare <code>setTimeout</code> as the database: unlimited connections.</li>
+    <li>It gave p95 ≈ 20 ms for <b>both</b> versions: it could not show queueing at all.</li>
+    <li>We added a fixed connection pool, and kept the first draft and its output in <code>results/discarded-draft/</code>.</li>
+    <li>Versions and claims checked against official Node.js and Go documentation (REPORT.md, sources).</li>
+  </ul>
+  <p class="muted" style="margin-top:0.3in">Questions? · github.com/Coofzz/awad-seminar-cache-stampede</p>
+  <div class="foot"><span>Speaker 3</span><span>12 / 12</span></div>
+</section>
+</body></html>
