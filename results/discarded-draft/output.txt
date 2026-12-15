@@ -1,0 +1,7 @@
+# Output of src/draft-naive.js (first draft, unlimited-capacity database), 3 runs, 2026-12-15T09:29:44Z
+{"mode":"baseline","queries":200,"p95":21.5}
+{"mode":"singleflight","queries":1,"p95":19.9}
+{"mode":"baseline","queries":200,"p95":20.6}
+{"mode":"singleflight","queries":1,"p95":20.5}
+{"mode":"baseline","queries":200,"p95":21.1}
+{"mode":"singleflight","queries":1,"p95":20.4}
