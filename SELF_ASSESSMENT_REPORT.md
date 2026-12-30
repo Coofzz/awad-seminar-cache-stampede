@@ -17,9 +17,9 @@ Team 23120017 · 23120096 · 23120154 · repository https://github.com/Coofzz/aw
 - **No real database.** The database is a simulated pool with a fixed 20 ms per query. Query counts
   transfer to a real system; the absolute milliseconds do not (REPORT §6).
 - **One key, one burst.** We did not measure a steady workload with many keys. The reported numbers
-  come from one Linux VM. We re-ran on a Mac (TALK.md; raw output not committed) and on Windows
-  (`results/2026-12-30T07-06-39Z/`): 200 → 1 queries held, but baseline p95 differed (about 397 ms and
-  593.8 ms against 386.82 ms).
+  come from one Linux VM. We re-ran on a Mac (TALK.md; raw output not committed) and on two Windows
+  machines (`results/2026-12-30T07-06-39Z/`, `results/2026-12-30T10-03-24Z/`): 200 → 1 queries held,
+  but baseline p95 differed (about 397 ms, 593.8 ms, and 562.57 ms against 386.82 ms).
 - **The distributed alternative was not measured.** A shared lock (e.g. in Redis) is discussed only as
   a recommendation, not measured.
 - **Recording was not one take.** We recorded the three parts separately and joined them; to fit 8 minutes

@@ -64,6 +64,11 @@ committed Linux run).
 - An: reviewed slides 1–4 and recorded my part (question, stampede, baseline vs change). Also re-ran
   `npm run measure` on Windows 11 (`results/2026-12-30T07-06-39Z/`): 200 → 1 queries as in REPORT.md;
   baseline p95 593.8 ms there against 386.82 ms in the committed Linux run.
+- Phong: reviewed slides 9–12 and recorded my part (multi-instance cost, failure amplification,
+  recommendation, discarded naive draft). Also re-ran `npm run measure` on Windows 11
+  (`results/2026-12-30T10-03-24Z/`): 200 → 1 queries, 2 / 4 / 8 queries across 2 / 4 / 8 instances,
+  and 1 → 200 failed requests on `failFirst`, matching REPORT.md; baseline p95 562.57 ms there
+  against 386.82 ms in the committed Linux run (25.94 ms with single-flight).
 
 ### 2026-12-30 — joining the recording
 - **What the assistant did:** joined the three recordings, evened out their loudness (An's part was much
