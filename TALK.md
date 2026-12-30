@@ -1,6 +1,12 @@
 # Talk
 
-**Recording (≤ 8 min, unlisted):** TODO — paste the YouTube (unlisted) or Google Drive link here
+**Recording (7:56, unlisted YouTube):** https://youtu.be/fWzUwT5EIa0
+
+Edited: the three parts were recorded separately (An, Toàn, Phong) and joined in that order; pauses
+longer than about 1 s were trimmed (not while `npm run measure` runs) and the whole video plays at
+1.08× so that it fits in 8 minutes. Toàn ran `npm run measure` live on his Mac (Node v26.13.0,
+Apple M1 Pro): 200 → 1 queries as in REPORT.md; baseline p95 about 397 ms there against 386.82 ms in
+the committed Linux run, which REPORT.md §6 expects ("on another machine the milliseconds may shift").
 
 Slides: [`slides.pdf`](slides.pdf) (12 slides). Every member presents one part. The recording shows the
 measure command running and its log (Speaker 2, slide 6).
@@ -71,12 +77,12 @@ kept that draft in the repo and added a connection pool. Thank you."
 
 ## Time stamps in the recording
 
-Fill these in after recording; the self-assessment points to them.
+Times in the published recording; the self-assessment points to them.
 
 | What | Time |
 |---|---|
-| Question stated | TODO mm:ss |
-| Measure command running and its log on screen | TODO mm:ss |
-| Headline number with unit and spread | TODO mm:ss |
-| Recommendation | TODO mm:ss |
-| Total length | TODO mm:ss (≤ 8:00) |
+| Question stated (slide 2, An) | 0:16 |
+| Measure command running and its log on screen (Toàn) | 3:04 – 3:18 |
+| Headline number with unit and spread (slide 7) | 3:43 |
+| Recommendation (slide 11, Phong) | 6:34 |
+| Total length | 7:56 |

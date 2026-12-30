@@ -57,8 +57,14 @@ results; the decisions below say who caught what.
 
 ## Team review
 
-Each member read the part they present and re-ran `npm run measure` on their own machine before
-recording. Add here anything else you changed or rejected:
+Each member recorded the part they present from the TALK.md script. Toàn re-ran `npm run measure` on
+his Mac during the recording (200 → 1 queries; baseline p95 about 397 ms against 386.82 ms in the
+committed Linux run).
 
-- TODO (An):
-- TODO (Phong):
+### 2026-12-30 — joining the recording
+- **What the assistant did:** joined the three recordings, evened out their loudness (An's part was much
+  quieter), trimmed pauses longer than about 1 s and sped the whole video up 1.08× so that it fits in
+  8 minutes (8:57 raw, 8:34 after trimming, 7:56 published).
+- **Kept as is:** the pauses while `npm run measure` runs, so the measurement is seen running.
+- **Changed because of the assistant's check:** the talk ends on slide 12, after the recommendation on
+  slide 11; we score criterion 4 at 13, not 15, and say why in the self-assessment.
