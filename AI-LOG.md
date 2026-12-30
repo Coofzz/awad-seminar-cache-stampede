@@ -61,6 +61,10 @@ Each member recorded the part they present from the TALK.md script. Toàn re-ran
 his Mac during the recording (200 → 1 queries; baseline p95 about 397 ms against 386.82 ms in the
 committed Linux run).
 
+- An: reviewed slides 1–4 and recorded my part (question, stampede, baseline vs change). Also re-ran
+  `npm run measure` on Windows 11 (`results/2026-12-30T07-06-39Z/`): 200 → 1 queries as in REPORT.md;
+  baseline p95 593.8 ms there against 386.82 ms in the committed Linux run.
+
 ### 2026-12-30 — joining the recording
 - **What the assistant did:** joined the three recordings, evened out their loudness (An's part was much
   quieter), trimmed pauses longer than about 1 s and sped the whole video up 1.08× so that it fits in
