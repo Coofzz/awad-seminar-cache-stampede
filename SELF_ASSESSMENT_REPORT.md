@@ -22,7 +22,7 @@ Team 23120017 · 23120096 · 23120154 · repository https://github.com/Coofzz/aw
   593.8 ms against 386.82 ms).
 - **The distributed alternative was not measured.** A shared lock (e.g. in Redis) is discussed only as
   a recommendation, not measured.
-- **One recording in one take.** We recorded the three parts separately and joined them; to fit 8 minutes
+- **Recording was not one take.** We recorded the three parts separately and joined them; to fit 8 minutes
   we trimmed pauses and play the video at 1.08× (TALK.md).
 
 > If the final total changes (e.g. after scoring criterion 4 on the recording), change the total here
