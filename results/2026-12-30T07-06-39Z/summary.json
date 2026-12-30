@@ -1,0 +1,543 @@
+[
+  {
+    "config": "main/baseline",
+    "group": "main",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "main/baseline",
+      "group": "main",
+      "mode": "baseline"
+    },
+    "dbQueries": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    },
+    "maxActiveConnections": {
+      "median": 10,
+      "min": 10,
+      "max": 10
+    },
+    "p50Ms": {
+      "median": 313.29,
+      "min": 299.67,
+      "max": 317.28
+    },
+    "p95Ms": {
+      "median": 593.8,
+      "min": 581.26,
+      "max": 597.95
+    },
+    "maxMs": {
+      "median": 624.18,
+      "min": 612.43,
+      "max": 628.67
+    },
+    "firstRequestMs": {
+      "median": 33.2,
+      "min": 20.44,
+      "max": 36.41
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "main/singleflight",
+    "group": "main",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "main/singleflight",
+      "group": "main",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "maxActiveConnections": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "p50Ms": {
+      "median": 22.43,
+      "min": 20.63,
+      "max": 34.21
+    },
+    "p95Ms": {
+      "median": 22.46,
+      "min": 20.66,
+      "max": 34.23
+    },
+    "maxMs": {
+      "median": 22.63,
+      "min": 20.84,
+      "max": 34.39
+    },
+    "firstRequestMs": {
+      "median": 22.63,
+      "min": 20.84,
+      "max": 34.39
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "pool50/baseline",
+    "group": "pool",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 50,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "pool50/baseline",
+      "group": "pool",
+      "mode": "baseline"
+    },
+    "dbQueries": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    },
+    "maxActiveConnections": {
+      "median": 50,
+      "min": 50,
+      "max": 50
+    },
+    "p50Ms": {
+      "median": 64.32,
+      "min": 51.85,
+      "max": 68.04
+    },
+    "p95Ms": {
+      "median": 125.8,
+      "min": 115.27,
+      "max": 130.44
+    },
+    "maxMs": {
+      "median": 125.84,
+      "min": 115.33,
+      "max": 130.53
+    },
+    "firstRequestMs": {
+      "median": 34.07,
+      "min": 22.15,
+      "max": 36.36
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "pool50/singleflight",
+    "group": "pool",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 50,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "pool50/singleflight",
+      "group": "pool",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "maxActiveConnections": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "p50Ms": {
+      "median": 31.3,
+      "min": 20.6,
+      "max": 34.91
+    },
+    "p95Ms": {
+      "median": 31.31,
+      "min": 20.63,
+      "max": 34.93
+    },
+    "maxMs": {
+      "median": 31.48,
+      "min": 20.8,
+      "max": 35.08
+    },
+    "firstRequestMs": {
+      "median": 31.48,
+      "min": 20.8,
+      "max": 35.08
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "pool200/baseline",
+    "group": "pool",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 200,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "pool200/baseline",
+      "group": "pool",
+      "mode": "baseline"
+    },
+    "dbQueries": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    },
+    "maxActiveConnections": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    },
+    "p50Ms": {
+      "median": 22.81,
+      "min": 20.75,
+      "max": 34.88
+    },
+    "p95Ms": {
+      "median": 22.99,
+      "min": 20.8,
+      "max": 34.99
+    },
+    "maxMs": {
+      "median": 23.02,
+      "min": 20.83,
+      "max": 35.08
+    },
+    "firstRequestMs": {
+      "median": 22.66,
+      "min": 20.67,
+      "max": 34.76
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "pool200/singleflight",
+    "group": "pool",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 200,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "pool200/singleflight",
+      "group": "pool",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "maxActiveConnections": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "p50Ms": {
+      "median": 22.35,
+      "min": 21.35,
+      "max": 33.93
+    },
+    "p95Ms": {
+      "median": 22.37,
+      "min": 21.38,
+      "max": 33.96
+    },
+    "maxMs": {
+      "median": 22.54,
+      "min": 21.55,
+      "max": 34.15
+    },
+    "firstRequestMs": {
+      "median": 22.54,
+      "min": 21.55,
+      "max": 34.15
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "instances2/singleflight",
+    "group": "instances",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 2,
+      "id": "instances2/singleflight",
+      "group": "instances",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 2,
+      "min": 2,
+      "max": 2
+    },
+    "maxActiveConnections": {
+      "median": 2,
+      "min": 2,
+      "max": 2
+    },
+    "p50Ms": {
+      "median": 21.31,
+      "min": 19.77,
+      "max": 36.22
+    },
+    "p95Ms": {
+      "median": 21.37,
+      "min": 19.83,
+      "max": 36.35
+    },
+    "maxMs": {
+      "median": 21.52,
+      "min": 19.98,
+      "max": 36.61
+    },
+    "firstRequestMs": {
+      "median": 21.52,
+      "min": 19.98,
+      "max": 36.61
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "instances4/singleflight",
+    "group": "instances",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 4,
+      "id": "instances4/singleflight",
+      "group": "instances",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 4,
+      "min": 4,
+      "max": 4
+    },
+    "maxActiveConnections": {
+      "median": 4,
+      "min": 4,
+      "max": 4
+    },
+    "p50Ms": {
+      "median": 23.14,
+      "min": 21.18,
+      "max": 34.77
+    },
+    "p95Ms": {
+      "median": 23.23,
+      "min": 21.3,
+      "max": 34.87
+    },
+    "maxMs": {
+      "median": 23.32,
+      "min": 21.38,
+      "max": 34.94
+    },
+    "firstRequestMs": {
+      "median": 23.32,
+      "min": 21.37,
+      "max": 34.91
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "instances8/singleflight",
+    "group": "instances",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 8,
+      "id": "instances8/singleflight",
+      "group": "instances",
+      "mode": "singleflight"
+    },
+    "dbQueries": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+    },
+    "maxActiveConnections": {
+      "median": 8,
+      "min": 8,
+      "max": 8
+    },
+    "p50Ms": {
+      "median": 23.54,
+      "min": 20.52,
+      "max": 35.17
+    },
+    "p95Ms": {
+      "median": 23.65,
+      "min": 20.61,
+      "max": 35.3
+    },
+    "maxMs": {
+      "median": 23.73,
+      "min": 20.72,
+      "max": 35.38
+    },
+    "firstRequestMs": {
+      "median": 23.66,
+      "min": 20.72,
+      "max": 35.26
+    },
+    "failedRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  {
+    "config": "fail/baseline",
+    "group": "fail",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "fail/baseline",
+      "group": "fail",
+      "mode": "baseline",
+      "failFirst": true
+    },
+    "dbQueries": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    },
+    "maxActiveConnections": {
+      "median": 10,
+      "min": 10,
+      "max": 10
+    },
+    "p50Ms": {
+      "median": 302.49,
+      "min": 299.37,
+      "max": 314.58
+    },
+    "p95Ms": {
+      "median": 584.14,
+      "min": 579.21,
+      "max": 596.85
+    },
+    "maxMs": {
+      "median": 615.37,
+      "min": 610.4,
+      "max": 628.6
+    },
+    "firstRequestMs": {
+      "median": 21.53,
+      "min": 20.27,
+      "max": 33.92
+    },
+    "failedRequests": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    }
+  },
+  {
+    "config": "fail/singleflight",
+    "group": "fail",
+    "runs": 7,
+    "params": {
+      "n": 200,
+      "pool": 10,
+      "queryMs": 20,
+      "instances": 1,
+      "id": "fail/singleflight",
+      "group": "fail",
+      "mode": "singleflight",
+      "failFirst": true
+    },
+    "dbQueries": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "maxActiveConnections": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+    },
+    "p50Ms": {
+      "median": 22.03,
+      "min": 20.59,
+      "max": 35.35
+    },
+    "p95Ms": {
+      "median": 22.05,
+      "min": 20.6,
+      "max": 35.38
+    },
+    "maxMs": {
+      "median": 22.23,
+      "min": 20.78,
+      "max": 35.49
+    },
+    "firstRequestMs": {
+      "median": 22.23,
+      "min": 20.78,
+      "max": 35.49
+    },
+    "failedRequests": {
+      "median": 200,
+      "min": 200,
+      "max": 200
+    }
+  }
+]
